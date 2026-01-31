@@ -1,0 +1,46 @@
+# Chill Hack — TryHackMe
+
+## 📌 Room Overview
+Chill Hack is a beginner-friendly TryHackMe room that focuses on **basic enumeration, web application analysis, and Linux privilege escalation**.  
+The room emphasizes the importance of proper enumeration and understanding common misconfigurations that can lead to system compromise.
+
+---
+
+## 🧭 Methodology
+A structured CTF methodology was followed throughout the room:
+
+- Enumeration of open ports and services
+- Analysis of exposed web services
+- Gaining initial access
+- Linux privilege escalation
+
+---
+
+## 🔍 Enumeration
+
+Initial enumeration was performed to identify open ports, running services, and potential entry points on the target machine.
+
+### Nmap Scan
+
+Command used:
+nmap -sV -sC -t5 -Pn <IP>
+
+![Nmap Scan](screenshots/nmap scan 1.png)
+
+### 🧠 Observations
+
+From the Nmap scan results, it was clear that the target machine was online and responding properly to requests.
+
+The scan revealed **three open ports**:
+
+- **Port 21 (FTP)** running *vsftpd 3.0.5*  
+  Anonymous FTP login was enabled, which immediately stood out as a potential security risk.  
+  A file named `note.txt` was also visible on the FTP server, indicating possible information disclosure.
+
+- **Port 22 (SSH)** running *OpenSSH 8.2p1*  
+  This suggested that remote login might be possible later, depending on whether valid credentials could be obtained.
+
+- **Port 80 (HTTP)** running *Apache 2.4.41*  
+  Since a web server was accessible, this became a strong candidate for further enumeration.
+
+Overall, the presence of an anonymous FTP service and an active web server provided multiple attack surfaces to investigate in the next enumeration phase.
