@@ -1,4 +1,4 @@
-# 🔐 TryHackMe CTF Write-ups — RCA62X8
+# 🔐 TryHackMe CTF Write-ups — RCA62X8_debug
 
 Welcome to my TryHackMe CTF repository 👋
 
